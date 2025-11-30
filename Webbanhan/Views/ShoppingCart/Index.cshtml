@@ -1,0 +1,315 @@
+﻿@model IEnumerable<Webbanhan.Models.CartItem>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal totalMoney = ViewBag.TotalAmount != null ? (decimal)ViewBag.TotalAmount : 0;
+}
+
+<!-- CSS "HẠT NHÂN" - ÉP MÀU CỰC MẠNH -->
+<style>
+    /* Định nghĩa lại biến màu */
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+    }
+
+    /* Reset nền của bảng */
+    .table-custom {
+        background-color: transparent !important;
+        border-collapse: separate;
+        border-spacing: 0 15px; /* Khoảng cách giữa các hàng */
+    }
+
+        /* Header của bảng */
+        .table-custom thead th {
+            background-color: #000 !important; /* Đen tuyền */
+            color: var(--gold) !important; /* Chữ vàng */
+            border: none;
+            text-transform: uppercase;
+            font-weight: 900;
+            padding: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #333;
+        }
+
+        /* Dòng dữ liệu - QUAN TRỌNG NHẤT */
+        .table-custom tbody tr {
+            background-color: #252525 !important; /* Nền xám đen */
+            box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Ô dữ liệu - Ép màu nền và màu chữ từng ô */
+        .table-custom td {
+            background-color: #252525 !important; /* Phải có dòng này để đè Bootstrap */
+            color: #fff !important; /* Chữ trắng tinh */
+            vertical-align: middle;
+            border: none;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+    /* Mã sản phẩm */
+    .text-code {
+        color: #bbb !important; /* Xám sáng */
+        font-size: 0.9em;
+    }
+
+    /* Nút số lượng */
+    .btn-qty {
+        background-color: #444 !important;
+        color: #fff !important;
+        border: 1px solid #666;
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+        .btn-qty:hover {
+            background-color: var(--gold) !important;
+            color: #000 !important;
+            border-color: var(--gold);
+        }
+
+    .qty-display {
+        background-color: #222 !important;
+        color: var(--gold) !important;
+        border-top: 1px solid #666;
+        border-bottom: 1px solid #666;
+        width: 50px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    /* Nút xóa */
+    .btn-trash {
+        color: #888 !important;
+        transition: 0.3s;
+    }
+
+        .btn-trash:hover {
+            color: #ff4d4d !important; /* Đỏ tươi */
+            transform: scale(1.2);
+        }
+
+    /* MODAL LUXURY */
+    .modal-content-luxury {
+        background-color: #1e1e1e;
+        border: 1px solid var(--gold);
+        color: #fff;
+    }
+
+    .nav-pills-luxury .nav-link {
+        background-color: #222;
+        color: #aaa;
+        border: 1px solid #444;
+        margin-bottom: 8px;
+    }
+
+        .nav-pills-luxury .nav-link.active {
+            background-color: var(--gold);
+            color: #000;
+            font-weight: bold;
+        }
+</style>
+
+<div class="container py-5">
+    <!-- TIÊU ĐỀ -->
+    <div class="text-center mb-5">
+        <h2 class="text-uppercase fw-bolder" style="color: #d4af37; letter-spacing: 2px; font-size: 2.5rem;">
+            <i class="fa-solid fa-cart-shopping me-2"></i> Giỏ hàng của bạn
+        </h2>
+        <div style="width: 150px; height: 4px; background-color: #d4af37; margin: 15px auto; border-radius: 2px;"></div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center p-5 rounded-3" style="background-color: #1e1e1e; border: 1px dashed #555;">
+            <i class="fa-solid fa-cart-arrow-down fa-4x mb-3 text-secondary" style="opacity: 0.5;"></i>
+            <h4 class="text-light">Giỏ hàng đang trống trơn nè ní ơi!</h4>
+            <p class="text-code">Chưa có "siêu phẩm" nào được chọn cả.</p>
+            <a href="/" class="btn btn-outline-warning mt-3 rounded-pill px-4 fw-bold">
+                <i class="fa-solid fa-arrow-left me-2"></i> Quay lại mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- BẢNG GIỎ HÀNG -->
+        <div class="table-responsive">
+            <table class="table table-custom text-center">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-4">Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <!-- Sản phẩm -->
+                            <td class="text-start ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3 bg-white rounded p-1 shadow-sm" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                                        <img src="~/Images/@item.ProductImage"
+                                             alt="@item.ProductName"
+                                             style="max-width: 100%; max-height: 100%; object-fit: contain;"
+                                             onerror="this.src='https://placehold.co/80x80?text=No+Img';" />
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1 text-white fw-bold">@item.ProductName</h5>
+                                        <div class="text-code"><i class="fa-solid fa-barcode me-1"></i>Mã SP: @item.ProductId</div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Giá -->
+                            <td class="fw-bold text-white" style="font-size: 1.1em;">
+                                @string.Format("{0:#,0}", item.Price) ₫
+                            </td>
+
+                            <!-- Số lượng -->
+                            <td>
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <a href="/ShoppingCart/UpdateQuantity/@item.ProductId?quantity=@(item.Quantity - 1)" class="btn-qty rounded-start">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </a>
+                                    <span class="qty-display">@item.Quantity</span>
+                                    <a href="/ShoppingCart/UpdateQuantity/@item.ProductId?quantity=@(item.Quantity + 1)" class="btn-qty rounded-end">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </a>
+                                </div>
+                            </td>
+
+                            <!-- Thành tiền (Màu vàng nổi bật) -->
+                            <td class="fw-bold" style="color: #d4af37; font-size: 1.3em;">
+                                @string.Format("{0:#,0}", item.TotalPrice) ₫
+                            </td>
+
+                            <!-- Xóa -->
+                            <td>
+                                <a href="/ShoppingCart/Remove/@item.ProductId" class="btn-trash" title="Xóa sản phẩm" onclick="return confirm('Xóa em này thật hả?');">
+                                    <i class="fa-solid fa-trash-can fa-xl"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <!-- FOOTER TỔNG TIỀN -->
+                <tfoot style="border-top: 3px solid #000;">
+                    <tr style="background-color: #1e1e1e !important;">
+                        <td colspan="3" class="text-end py-4 pe-4 fw-bold fs-4 text-white" style="background-color: #1e1e1e !important;">
+                            TỔNG CỘNG:
+                        </td>
+                        <td colspan="2" class="py-4 ps-4 fw-bold" style="color: #d4af37; font-size: 2rem; background-color: #1e1e1e !important;">
+                            @string.Format("{0:#,0}", totalMoney) ₫
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- CÁC NÚT ĐIỀU HƯỚNG -->
+        <div class="d-flex justify-content-end align-items-center mt-5 gap-3">
+            <a href="/" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold border-2">
+                <i class="fa-solid fa-arrow-left me-2"></i> Tiếp tục mua sắm
+            </a>
+            <!-- Nút kích hoạt Modal -->
+            <button type="button" class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg text-dark text-uppercase" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                Thanh toán ngay <i class="fa-solid fa-credit-card ms-2"></i>
+            </button>
+        </div>
+    }
+</div>
+
+<!-- ======================= -->
+<!-- MODAL THANH TOÁN -->
+<!-- ======================= -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-content-luxury shadow-lg">
+            <div class="modal-header" style="background-color: #000; border-bottom: 1px solid #444;">
+                <h5 class="modal-title fw-bold text-warning text-uppercase" id="paymentModalLabel">
+                    <i class="fa-solid fa-wallet me-2"></i> Chọn phương thức thanh toán
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="d-flex">
+                    <!-- Menu Trái -->
+                    <div class="nav flex-column nav-pills nav-pills-luxury p-3" id="v-pills-tab" role="tablist" aria-orientation="vertical" style="width: 30%; background-color: #121212; border-right: 1px solid #333; min-height: 450px;">
+                        <button class="nav-link active text-start fw-bold py-3" id="v-pills-qr-tab" data-bs-toggle="pill" data-bs-target="#v-pills-qr" type="button" role="tab">
+                            <i class="fa-solid fa-qrcode me-2"></i> Chuyển khoản QR
+                        </button>
+                        <button class="nav-link text-start fw-bold py-3" id="v-pills-cash-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cash" type="button" role="tab">
+                            <i class="fa-solid fa-money-bill-wave me-2"></i> Tiền mặt (COD)
+                        </button>
+                    </div>
+
+                    <!-- Nội dung Phải -->
+                    <div class="tab-content p-4 w-100" id="v-pills-tabContent" style="background-color: #1e1e1e;">
+
+                        <!-- TAB 1: QUÉT MÃ QR -->
+                        <div class="tab-pane fade show active text-center" id="v-pills-qr" role="tabpanel">
+                            <h5 class="fw-bold text-light mb-4">Quét mã ngân hàng</h5>
+
+                            <div class="bg-white p-2 d-inline-block rounded shadow-sm mb-3">
+                                <img src="https://img.vietqr.io/image/TCB-190367899999-compact2.png?amount=@((int)totalMoney)&addInfo=Thanh toan don hang TechShop&accountName=DANG HUYNH HAU"
+                                     alt="QR Code Techcombank" style="max-width: 250px;" />
+                            </div>
+
+                            <div class="alert alert-dark border-warning text-warning py-2 small mb-4" style="background-color: #252525;">
+                                <i class="fa-solid fa-circle-info me-1"></i>
+                                Hệ thống tự động điền số tiền: <strong>@string.Format("{0:#,0}", totalMoney) ₫</strong>
+                            </div>
+
+                            <div class="text-light mb-4 text-start ps-5">
+                                <p class="mb-2"><i class="fa-solid fa-building-columns me-2 text-secondary"></i>Ngân hàng: <strong class="text-warning ms-2">Techcombank</strong></p>
+                                <p class="mb-0"><i class="fa-solid fa-user me-2 text-secondary"></i>Chủ tài khoản: <strong class="text-warning ms-2">ĐẶNG HUỲNH HẬU</strong></p>
+                            </div>
+
+                            <a href="@Url.Action("ConfirmBankTransfer", "ShoppingCart")" class="btn btn-success w-100 fw-bold py-3 text-uppercase">
+                                <i class="fa-solid fa-check me-2"></i> Tôi đã chuyển khoản
+                            </a>
+                        </div>
+
+                        <!-- TAB 2: TIỀN MẶT -->
+                        <div class="tab-pane fade text-center" id="v-pills-cash" role="tabpanel">
+                            <div class="py-5">
+                                <div class="mb-4">
+                                    <i class="fa-solid fa-truck-fast fa-5x text-warning"></i>
+                                </div>
+                                <h4 class="fw-bold text-light mb-3">Thanh toán khi nhận hàng</h4>
+                                <p class="text-secondary mb-5">Shipper sẽ giao hàng đến tận nơi, bạn kiểm tra hàng rồi mới thanh toán tiền mặt.</p>
+
+                                <hr class="border-secondary my-4" />
+
+                                <div class="d-flex justify-content-between px-5 mb-5 fw-bold align-items-center">
+                                    <span class="text-light fs-5">Tổng thanh toán:</span>
+                                    <span class="text-warning fs-3">@string.Format("{0:#,0}", totalMoney) ₫</span>
+                                </div>
+                                <a href="@Url.Action("ConfirmOrder", "ShoppingCart")" class="btn btn-warning w-100 fw-bold py-3 text-dark text-uppercase">
+                                    <i class="fa-solid fa-box-open me-2"></i> Xác nhận đặt hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

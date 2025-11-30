@@ -1,0 +1,151 @@
+﻿@{
+    ViewBag.Title = "Tư vấn & Hỏi đáp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+    }
+
+    /* Accordion Luxury */
+    .accordion-item {
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+        margin-bottom: 15px;
+        border-radius: 10px !important;
+        overflow: hidden;
+    }
+
+    .accordion-button {
+        background-color: #222;
+        color: #fff;
+        font-weight: bold;
+        box-shadow: none !important;
+    }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--gold);
+            color: #000;
+            box-shadow: none;
+        }
+
+        /* Mũi tên */
+        .accordion-button::after {
+            filter: invert(1); /* Mũi tên trắng */
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: invert(0); /* Mũi tên đen khi mở */
+        }
+
+    .accordion-body {
+        color: #ccc;
+        font-size: 15px;
+        line-height: 1.6;
+        border-top: 1px solid #444;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="text-uppercase fw-bolder text-warning">
+            <i class="fa-solid fa-circle-question me-2"></i> Tư vấn & Hỏi đáp
+        </h2>
+        <div style="width: 100px; height: 3px; background-color: #d4af37; margin: 10px auto;"></div>
+        <p class="text-secondary">Những câu hỏi thường gặp khi mua hàng tại D2F Mobile</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="accordion" id="faqAccordion">
+
+                <!-- Câu 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            1. Shop có hỗ trợ trả góp không? Thủ tục thế nào?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Dạ có ạ! <strong>D2F Mobile</strong> hỗ trợ trả góp 0% lãi suất qua thẻ tín dụng (Visa/Mastercard) hoặc qua công ty tài chính (HomeCredit, FE Credit). <br><br>
+                            - <strong>Thủ tục:</strong> Chỉ cần CCCD gắn chip.<br>
+                            - <strong>Trả trước:</strong> Từ 0đ đến 30% giá trị máy.<br>
+                            - <strong>Thời gian duyệt:</strong> 15 phút lấy máy ngay.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Câu 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            2. Máy bên mình là hàng gì? Có zin không?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Chúng tôi cam kết 100% sản phẩm bán ra là:
+                            <ul>
+                                <li>Hàng chính hãng VN/A (đối với máy mới).</li>
+                                <li>Máy Quốc tế zin nguyên bản 100% (đối với máy cũ/like new).</li>
+                                <li>Tuyệt đối nói KHÔNG với hàng dựng, hàng thay vỏ, ép kính.</li>
+                            </ul>
+                            <span class="text-warning">Phát hiện hàng dựng tặng luôn máy + đền bù 10 triệu đồng!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Câu 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            3. Chính sách bảo hành như thế nào?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Chính sách bảo hành "Vàng" độc quyền tại D2F:
+                            <ul>
+                                <li><strong>Bao test:</strong> 1 đổi 1 trong 30 ngày đầu nếu có lỗi NSX.</li>
+                                <li><strong>Bảo hành phần cứng:</strong> 12 tháng (cả nguồn và màn hình).</li>
+                                <li><strong>Bảo hành phần mềm:</strong> Trọn đời máy.</li>
+                                <li><strong>Đặc biệt:</strong> Hỗ trợ thu cũ đổi mới giá cao nhất thị trường.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Câu 4 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                            4. Tôi ở xa mua hàng có được kiểm tra không?
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Chắc chắn rồi ạ! Khi mua hàng Online:
+                            <ol>
+                                <li>Shop ship COD toàn quốc (Nhận hàng - Kiểm tra - Mới thanh toán).</li>
+                                <li>Khách hàng được quyền mở hộp, kiểm tra ngoại hình, test chức năng thoải mái.</li>
+                                <li>Nếu không đúng mô tả, quý khách có quyền từ chối nhận hàng mà không mất phí.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Nút liên hệ thêm -->
+            <div class="text-center mt-5">
+                <p class="text-muted">Bạn còn câu hỏi khác?</p>
+                <a href="https://zalo.me/0937387668" target="_blank" class="btn btn-outline-warning rounded-pill px-4 fw-bold">
+                    <i class="fa-solid fa-comments me-2"></i> Chat Zalo với tư vấn viên
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

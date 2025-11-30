@@ -1,0 +1,224 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Webbanhan\\Webbanhan\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|D:\\Webbanhan\\Webbanhan\\webbanhan\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|D:\\Webbanhan\\Webbanhan\\webbanhan\\views\\products\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\products\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|D:\\Webbanhan\\Webbanhan\\webbanhan\\views\\products\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\products\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|D:\\Webbanhan\\Webbanhan\\webbanhan\\views\\products\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\products\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\account\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\account\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|D:\\Webbanhan\\Webbanhan\\webbanhan\\views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|d:\\webbanhan\\webbanhan\\webbanhan\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BC71C87D-AA8F-4E66-AE92-8BFED2A51182}|Webbanhan\\Webbanhan.csproj|solutionrelative:webbanhan\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T08:22:33.072Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Index.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Products\\Index.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Index.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Products\\Index.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T07:43:56.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T07:43:07.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAA4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T07:43:01.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OrderHistory.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\OrderHistory.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Account\\OrderHistory.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\OrderHistory.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Account\\OrderHistory.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T07:42:58.592Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T07:42:43.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "Webbanhan\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "Webbanhan\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T02:04:33.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Order\\Index.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T02:04:01.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Order\\Details.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Order\\Details.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Order\\Details.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Order\\Details.cshtml",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAIYAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T02:03:49.428Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Details.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Products\\Details.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Details.cshtml*",
+              "RelativeToolTip": "Webbanhan\\Views\\Products\\Details.cshtml*",
+              "ViewState": "AgIAAFEBAAAAAAAAAAAAADwBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T02:01:17.875Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Products\\Delete.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Delete.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Products\\Delete.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAAD8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T02:00:40.683Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Create.cshtml",
+              "RelativeDocumentMoniker": "Webbanhan\\Views\\Products\\Create.cshtml",
+              "ToolTip": "D:\\Webbanhan\\Webbanhan\\Webbanhan\\Views\\Products\\Create.cshtml",
+              "RelativeToolTip": "Webbanhan\\Views\\Products\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-26T01:58:46.797Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

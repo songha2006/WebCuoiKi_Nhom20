@@ -1,0 +1,794 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - D2F MOBILE</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* GIỮ NGUYÊN MÀU LUXURY (ĐEN - VÀNG) */
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #000000;
+            --header-bg: #101010;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #121212;
+            color: #eee;
+        }
+
+        /* 1. TOP BAR */
+        .top-bar {
+            background-color: var(--gold);
+            color: #000;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 5px 0;
+        }
+
+        .top-bar-item {
+            border-right: 1px solid rgba(0,0,0,0.2);
+            padding: 0 15px;
+            display: inline-block;
+        }
+
+            .top-bar-item:last-child {
+                border-right: none;
+            }
+
+        /* 2. MAIN HEADER */
+        .main-header {
+            background-color: var(--dark-bg);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        /* LOGO */
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-d {
+            font-size: 32px;
+            font-weight: 900;
+            color: #000;
+            background-color: var(--gold);
+            padding: 0 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+            line-height: 1;
+            transform: skewX(-10deg);
+            box-shadow: 2px 2px 0px #fff;
+            display: inline-block;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* NÚT DANH MỤC */
+        .btn-category {
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-weight: 900;
+            text-transform: uppercase;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .btn-category:hover {
+                background-color: #fff;
+                color: #000;
+                box-shadow: 0 0 15px var(--gold);
+            }
+
+        .category-dropdown-menu {
+            background-color: #151515;
+            border: 1px solid var(--gold);
+            margin-top: 10px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            width: 250px;
+        }
+
+        .category-item {
+            color: #fff;
+            padding: 12px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+            .category-item i {
+                width: 25px;
+                text-align: center;
+                color: #888;
+                margin-right: 10px;
+            }
+
+            .category-item:hover {
+                background-color: #222;
+                color: var(--gold);
+                padding-left: 20px;
+            }
+
+                .category-item:hover i {
+                    color: var(--gold);
+                }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 45px 9px 20px;
+            border-radius: 25px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            outline: none;
+            font-size: 14px;
+        }
+
+            .search-input::placeholder {
+                color: #888;
+            }
+
+            .search-input:focus {
+                border-color: var(--gold);
+                background-color: #000;
+            }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            border: none;
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header Actions */
+        .header-action {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 11px;
+            margin-left: 15px;
+            transition: 0.2s;
+            border-radius: 8px;
+            padding: 5px 10px;
+        }
+
+            .header-action:hover {
+                background-color: #222;
+                color: var(--gold);
+            }
+
+            .header-action i {
+                font-size: 20px;
+                margin-right: 10px;
+                color: var(--gold);
+            }
+
+        .header-action-text {
+            line-height: 1.3;
+        }
+
+        .cart-btn {
+            background-color: #222;
+            border: 1px solid #444;
+            border-radius: 25px;
+        }
+
+            .cart-btn:hover {
+                border-color: var(--gold);
+            }
+
+        /* Dropdown User */
+        .user-dropdown-menu {
+            background-color: #1e1e1e;
+            border: 1px solid var(--gold);
+            margin-top: 15px;
+        }
+
+        .dropdown-item {
+            color: #ddd;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+            .dropdown-item:hover {
+                background-color: var(--gold);
+                color: #000;
+            }
+
+        .dropdown-divider {
+            border-top-color: #444;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #888;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-title {
+            color: var(--gold);
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .footer-link {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+            .footer-link:hover {
+                color: #fff;
+                padding-left: 5px;
+            }
+
+        /* Payment Grid */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 350px;
+        }
+
+        .payment-item {
+            background-color: #fff;
+            border-radius: 4px;
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 35px;
+            overflow: hidden;
+        }
+
+            .payment-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+        /* Cert Logos - Gọn hơn */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .cert-item {
+            background-color: #fff;
+            border-radius: 4px;
+            padding: 3px 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 35px;
+            min-width: 80px;
+        }
+
+            .cert-item img {
+                height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+
+        /* --- PARTNER LOGOS (MỚI) --- */
+        .partner-list {
+            display: flex;
+            gap: 10px;
+        }
+
+        .partner-btn {
+            background-color: #000;
+            border: 1px solid #444;
+            border-radius: 6px;
+            width: 130px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .partner-btn:hover {
+                border-color: var(--gold);
+                box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            }
+
+        /* Giả lập logo Viện Di Động */
+        .logo-vien {
+            color: #fcd535;
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1;
+            text-align: right;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-vien i {
+                font-size: 24px;
+                margin-right: 5px;
+            }
+
+        /* Giả lập logo VERTU */
+        .logo-vertu {
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 16px;
+            font-family: serif;
+        }
+
+        /* Chat Widget */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 18px;
+            width: 65px;
+            height: 65px;
+            background-color: var(--gold);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.6);
+            z-index: 9999;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+            border: 2px solid #fff;
+        }
+
+            .chat-widget-btn:hover {
+                transform: scale(1.1);
+                color: #fff;
+            }
+
+            .chat-widget-btn img {
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+            }
+
+        @@keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+
+        .chat-widget-box {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 320px;
+            height: 400px;
+            background-color: #1e1e1e;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.8);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: 0.3s ease-in-out;
+        }
+
+            .chat-widget-box.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+        .chat-header {
+            background: linear-gradient(45deg, var(--gold), #b8860b);
+            color: #000;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #121212;
+        }
+
+        .chat-msg {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: inline-block;
+            max-width: 85%;
+        }
+
+            .chat-msg.bot {
+                background-color: #333;
+                border: 1px solid #444;
+                border-bottom-left-radius: 0;
+            }
+
+        .chat-footer {
+            padding: 10px;
+            background-color: #1e1e1e;
+            border-top: 1px solid #333;
+            display: flex;
+            gap: 8px;
+        }
+
+            .chat-footer input {
+                background-color: #2a2a2a;
+                border: 1px solid #444;
+                color: #fff;
+                border-radius: 20px;
+                padding: 0 15px;
+                width: 100%;
+            }
+
+            .chat-footer .btn-send {
+                background-color: var(--gold);
+                color: #000;
+                border: none;
+                border-radius: 50%;
+                width: 38px;
+                height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            /* --- CSS BANNER QUẢNG CÁO 2 BÊN (MỚI) --- */
+        .sticky-banner {
+            position: fixed;
+            top: 160px; /* Cách đỉnh màn hình, né cái Header ra */
+            width: 120px; /* Chiều rộng banner */
+            z-index: 99;
+            transition: 0.3s;
+            display: none; /* Mặc định ẩn, chỉ hiện trên màn hình to */
+        }
+        .sticky-banner img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+        .sticky-left {
+            left: 10px; /* Hoặc dùng calc để canh theo container */
+        }
+        .sticky-right {
+            right: 10px;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP BAR -->
+    <div class="top-bar d-none d-md-block">
+        <div class="container text-center">
+            <span class="top-bar-item"><i class="fa-solid fa-check me-1"></i> TRẢ GÓP 0% LÃI SUẤT</span>
+            <span class="top-bar-item"><i class="fa-solid fa-check me-1"></i> CAM KẾT 0 PHÍ ẨN</span>
+            <span class="top-bar-item"><i class="fa-solid fa-check me-1"></i> BAO TEST 1 ĐỔI 1</span>
+            <span class="top-bar-item"><i class="fa-solid fa-check me-1"></i> HOÀN TIỀN NẾU ĐÂU RẺ HƠN</span>
+        </div>
+    </div>
+
+    <!-- 2. MAIN HEADER -->
+    <div class="main-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-6">
+                    <a href="@Url.Action("Index", "Home")" class="logo">
+                        <span class="logo-d">D</span><span class="logo-text">2F</span>
+                    </a>
+                </div>
+
+                <div class="col-md-2 d-none d-md-block">
+                    <div class="dropdown">
+                        <button class="btn-category dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <span><i class="fa-solid fa-bars me-2"></i> DANH MỤC</span>
+                        </button>
+                        <ul class="dropdown-menu category-dropdown-menu shadow">
+                            <li><a class="category-item" href="@Url.Action("Index", "Home", new { searchString = "iPhone" })"><i class="fa-brands fa-apple"></i> iPhone</a></li>
+                            <li><a class="category-item" href="@Url.Action("Index", "Home", new { searchString = "Samsung" })"><i class="fa-brands fa-android"></i> Samsung</a></li>
+                            <li><a class="category-item" href="@Url.Action("Index", "Home", new { categoryId = 2 })"><i class="fa-solid fa-laptop"></i> Laptop</a></li>
+                            <li><a class="category-item" href="@Url.Action("Index", "Home", new { categoryId = 4 })"><i class="fa-solid fa-headphones"></i> Phụ kiện</a></li>
+                            <li><a class="category-item" href="#"><i class="fa-solid fa-sim-card"></i> Sim thẻ</a></li>
+                            <li><a class="category-item" href="#"><i class="fa-solid fa-rotate"></i> Máy cũ giá rẻ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <form action="@Url.Action("Index", "Home")" method="get" class="search-box">
+                        <input type="text" name="searchString" class="search-input" placeholder="Bạn cần tìm gì hôm nay?">
+                        <button type="submit" class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+                <div class="col-md-5 d-none d-md-flex justify-content-end align-items-center ps-0">
+                    <a href="tel:0937387668" class="header-action">
+                        <i class="fa-solid fa-phone-volume fa-beat"></i>
+                        <div class="header-action-text">Gọi mua hàng<br><strong class="text-white">1800.6018</strong></div>
+                    </a>
+                    <a href="#" class="header-action">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="header-action-text">Cửa hàng<br>gần bạn</div>
+                    </a>
+                    <a href="@Url.Action("Index", "Order")" class="header-action">
+                        <i class="fa-solid fa-box-open"></i>
+                        <div class="header-action-text">Tra cứu<br>đơn hàng</div>
+                    </a>
+                    <a href="@Url.Action("Index", "ShoppingCart")" class="header-action cart-btn ms-2">
+                        <i class="fa-solid fa-cart-shopping text-white"></i>
+                        <div class="ms-1 header-action-text">Giỏ hàng<br><span class="text-warning">(@Html.Action("TotalQuantityInCart", "ShoppingCart"))</span></div>
+                    </a>
+                    @{ var userSession = Session["User"] as Webbanhan.Models.User; }
+                    @if (userSession == null)
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="header-action ms-2" style="background: var(--gold); color: black; border-radius: 20px; font-weight: bold;">
+                            <div style="padding: 0 10px;">Đăng nhập</div>
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="dropdown ms-2">
+                            <a href="#" class="header-action dropdown-toggle" data-bs-toggle="dropdown" style="background: #222; border-radius: 20px; padding: 5px 15px;">
+                                <i class="fa-solid fa-user text-warning m-0 me-2"></i>
+                                <div class="header-action-text text-start">Xin chào,<br><strong class="text-white">@userSession.FullName</strong></div>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Profile", "Account")"><i class="fa-solid fa-id-card me-2"></i> Hồ sơ cá nhân</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Order")"><i class="fa-solid fa-bag-shopping me-2"></i> Đơn hàng của tôi</a></li>
+                                @if (userSession.Role == "Admin")
+                                {
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-warning fw-bold" href="@Url.Action("Index", "Products")"><i class="fa-solid fa-screwdriver-wrench me-2"></i> QUẢN TRỊ WEBSITE</a></li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")"><i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid p-0">
+        @RenderBody()
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div id="chat-widget-btn" class="chat-widget-btn" title="Chat với D2F Mobile">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="Chat Icon">
+    </div>
+    <div id="chat-widget-box" class="chat-widget-box">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" style="width:30px; margin-right: 10px;">
+                <span>Trợ lý D2F Mobile</span>
+            </div>
+            <button id="chat-close-btn" class="btn-close btn-close-white"></button>
+        </div>
+        <div class="chat-body">
+            <div class="text-center mb-3"><small class="text-muted">Hôm nay</small></div>
+            <div class="chat-msg bot">Xin chào quý khách! 👋 <br> Em là trợ lý ảo của D2F Mobile.</div>
+            <div class="chat-msg bot">Mình đang quan tâm đến sản phẩm nào hay cần hỗ trợ gì không ạ?</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" class="form-control" placeholder="Nhập tin nhắn...">
+            <button class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <!-- 3. BANNER QUẢNG CÁO 2 BÊN (MỚI THÊM) -->
+    <!-- Bên Trái -->
+    <div class="sticky-banner sticky-left">
+        <a href="@Url.Action("Index", "Home")">
+            <!-- Thay link ảnh của bạn vào đây (ví dụ image_2d1b9d.png) -->
+            <img src="~/Images/image_2d1b9d.png" onerror="this.src='https://cdn.tgdd.vn/2024/04/banner/Sticky-Left-390x970.png'" alt="Quảng cáo trái">
+        </a>
+    </div>
+
+    <!-- Bên Phải -->
+    <div class="sticky-banner sticky-right">
+        <a href="@Url.Action("Index", "Home")">
+            <!-- Thay link ảnh của bạn vào đây (ví dụ image_2d1b62.png) -->
+            <img src="~/Images/image_2d1b62.png" onerror="this.src='https://cdn.tgdd.vn/2024/04/banner/Sticky-Right-390x970.png'" alt="Quảng cáo phải">
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-title">D2F MOBILE</h5>
+                    <p class="text-secondary" style="font-size: 13px;">Hệ thống bán lẻ điện thoại, máy tính bảng, laptop, phụ kiện chính hãng uy tín hàng đầu.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-title">HỖ TRỢ KHÁCH HÀNG</h5>
+                    <a href="#" class="footer-link">Hướng dẫn mua hàng</a>
+                    <a href="@Url.Action("FAQ", "Home")" class="footer-link">Câu hỏi thường gặp (FAQ)</a>
+                    <a href="#" class="footer-link">Tra cứu đơn hàng</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-title">CHÍNH SÁCH</h5>
+                    <a href="#" class="footer-link">Chính sách đổi trả</a>
+                    <a href="#" class="footer-link">Giao hàng & Thanh toán</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-title">LIÊN HỆ</h5>
+                    <p class="mb-2 text-secondary"><i class="fa-solid fa-phone me-2 text-warning"></i> 1800.6018</p>
+                    <p class="text-secondary"><i class="fa-solid fa-envelope me-2 text-warning"></i> cskh@d2fmobile.vn</p>
+                </div>
+            </div>
+            <hr style="border-color: #333;">
+
+            <div class="row mt-4">
+                <!-- THANH TOÁN -->
+                <div class="col-md-6 mb-4">
+                    <h5 class="footer-title">HỖ TRỢ THANH TOÁN</h5>
+                    <div class="payment-grid">
+                        <div class="payment-item"><i class="fa-brands fa-cc-visa fa-2x text-primary"></i></div>
+                        <div class="payment-item"><i class="fa-brands fa-cc-mastercard fa-2x text-danger"></i></div>
+                        <div class="payment-item"><i class="fa-brands fa-cc-jcb fa-2x text-success"></i></div>
+                        <div class="payment-item"><i class="fa-brands fa-cc-amex fa-2x text-info"></i></div>
+                        <div class="payment-item"><img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-VNPAY-QR-1.png" alt="VNPAY"></div>
+                        <div class="payment-item"><img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-MoMo-Square.png" alt="MoMo"></div>
+                        <div class="payment-item"><img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-ZaloPay-Square.png" alt="ZaloPay"></div>
+                        <div class="payment-item"><i class="fa-brands fa-apple-pay fa-2x text-white" style="background: #000; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; border-radius: 4px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- CHỨNG NHẬN & ĐỐI TÁC -->
+                <div class="col-md-6 mb-4">
+                    <h5 class="footer-title">CHỨNG NHẬN</h5>
+                    <div class="cert-list">
+                        <div class="cert-item"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=1e836c3e-9282-412b-8723-92c512627c9f" alt="DMCA"></div>
+                        <!-- Đã xóa Bộ Công Thương -->
+                    </div>
+
+                    <h5 class="footer-title mt-3">ĐỐI TÁC D2F MOBILE</h5>
+                    <div class="partner-list">
+                        <!-- Logo Viện Di Động (Giả lập CSS) -->
+                        <a href="#" class="partner-btn">
+                            <span class="logo-vien">
+                                <i class="fa-solid fa-shield-virus"></i> vien<br>didong
+                            </span>
+                        </a>
+                        <!-- Logo VERTU (Giả lập CSS) -->
+                        <a href="#" class="partner-btn">
+                            <span class="logo-vertu">VERTU</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-color: #333;">
+            <div class="text-center text-secondary small">&copy; 2025 - D2F Mobile Luxury Store.</div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const chatBtn = document.getElementById('chat-widget-btn');
+        const chatBox = document.getElementById('chat-widget-box');
+        const closeBtn = document.getElementById('chat-close-btn');
+        const sendBtn = document.querySelector('.btn-send');
+        const inputField = document.querySelector('.chat-footer input');
+        const chatBody = document.querySelector('.chat-body');
+
+        chatBtn.addEventListener('click', () => { chatBox.classList.toggle('active'); if (chatBox.classList.contains('active')) inputField.focus(); });
+        closeBtn.addEventListener('click', () => chatBox.classList.remove('active'));
+
+        function sendMessage() {
+            let text = inputField.value.trim();
+            if (text === "") return;
+            appendMessage(text, 'user');
+            inputField.value = '';
+            setTimeout(() => botReply(text), 1000);
+        }
+        sendBtn.addEventListener('click', sendMessage);
+        inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        function appendMessage(text, sender) {
+            let div = document.createElement('div');
+            div.classList.add('chat-msg');
+            if (sender === 'bot') { div.classList.add('bot'); div.innerHTML = text; }
+            else {
+                div.style.alignSelf = 'flex-end'; div.style.backgroundColor = '#d4af37'; div.style.color = '#000';
+                div.style.borderBottomRightRadius = '0'; div.style.borderBottomLeftRadius = '15px';
+                div.textContent = text;
+            }
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function botReply(txt) {
+            let rep = "Dạ, nhân viên đang bận. Bạn để lại SĐT shop gọi lại ngay nhé! 😊";
+            txt = txt.toLowerCase();
+            if (txt.includes("chào") || txt.includes("hi")) rep = "Chào bạn! D2F Mobile có thể giúp gì cho bạn?";
+            else if (txt.includes("giá")) rep = "Giá đã niêm yết trên web ạ. Bạn quan tâm mẫu nào?";
+            appendMessage(rep, 'bot');
+        }
+    </script>
+    @RenderSection("scripts", required: false)
+    @Html.Partial("_CustomerSupport")
+</body>
+</html>

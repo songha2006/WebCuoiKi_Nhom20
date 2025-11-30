@@ -1,0 +1,189 @@
+﻿<style>
+    /* Container chính của nút chat */
+    .chat-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column-reverse; /* Đảo ngược để nút chính ở dưới cùng */
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Nút chính (Hình tròn to) */
+    .chat-btn-main {
+        width: 60px;
+        height: 60px;
+        background-color: #d4af37; /* Màu vàng kim chủ đạo */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        transition: all 0.3s ease;
+        animation: pulse-gold 2s infinite;
+    }
+
+        .chat-btn-main i {
+            font-size: 28px;
+            color: #000;
+        }
+
+    /* Hiệu ứng rung rinh cho nút chính */
+    /* SỬA LỖI: Dùng @@keyframes để Razor không hiểu nhầm là C# */
+    @@keyframes pulse-gold {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+        }
+
+        70% {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+        }
+
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+        }
+    }
+
+    /* Các nút con (Zalo, Messenger...) - Mặc định ẩn */
+    .chat-options {
+        display: none; /* Ẩn đi */
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Khi active thì hiện ra */
+    .chat-widget.active .chat-options {
+        display: flex;
+        animation: slideUp 0.3s ease-out;
+    }
+
+    /* SỬA LỖI: Dùng @@keyframes */
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Style cho từng nút con */
+    .chat-item {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+        position: relative;
+    }
+
+        .chat-item:hover {
+            transform: scale(1.1);
+        }
+
+    /* Màu sắc từng loại */
+    .zalo-btn {
+        background-color: #0068ff;
+    }
+
+    .mess-btn {
+        background-color: #0084ff;
+    }
+
+    .phone-btn {
+        background-color: #4caf50;
+    }
+
+    .chat-item img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+    }
+
+    .chat-item i {
+        font-size: 24px;
+        color: white;
+    }
+
+    /* Tooltip (Chữ hiện ra bên cạnh) */
+    .chat-tooltip {
+        position: absolute;
+        right: 60px;
+        background-color: #333;
+        color: #d4af37;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        white-space: nowrap;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+    }
+
+    .chat-item:hover .chat-tooltip {
+        opacity: 1;
+        right: 65px;
+    }
+</style>
+
+<div class="chat-widget" id="chatWidget">
+    <!-- Nút chính để bật/tắt menu -->
+    <div class="chat-btn-main" onclick="toggleChat()">
+        <i class="fa-solid fa-comments" id="chatIcon"></i>
+        <i class="fa-solid fa-xmark" id="closeIcon" style="display:none;"></i>
+    </div>
+
+    <!-- Các nút liên hệ con -->
+    <div class="chat-options">
+        <!-- ZALO -->
+        <a href="https://zalo.me/0909090909" target="_blank" class="chat-item zalo-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/1200px-Icon_of_Zalo.svg.png" alt="Zalo">
+            <span class="chat-tooltip">Chat Zalo</span>
+        </a>
+
+        <!-- MESSENGER -->
+        <a href="https://m.me/huynhhaumobile" target="_blank" class="chat-item mess-btn">
+            <i class="fa-brands fa-facebook-messenger"></i>
+            <span class="chat-tooltip">Messenger</span>
+        </a>
+
+        <!-- GỌI ĐIỆN -->
+        <a href="tel:0909090909" class="chat-item phone-btn">
+            <i class="fa-solid fa-phone"></i>
+            <span class="chat-tooltip">Gọi ngay</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        var widget = document.getElementById('chatWidget');
+        var chatIcon = document.getElementById('chatIcon');
+        var closeIcon = document.getElementById('closeIcon');
+
+        widget.classList.toggle('active');
+
+        if (widget.classList.contains('active')) {
+            chatIcon.style.display = 'none';
+            closeIcon.style.display = 'block';
+        } else {
+            chatIcon.style.display = 'block';
+            closeIcon.style.display = 'none';
+        }
+    }
+</script>

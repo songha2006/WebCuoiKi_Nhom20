@@ -1,0 +1,922 @@
+﻿@model IEnumerable<Webbanhan.Models.Product>
+@{
+    ViewBag.Title = "Trang chủ - HuynhHau Mobile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- CSS RIÊNG CHO TRANG CHỦ -->
+<style>
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+        --darker-bg: #121212;
+        --red-sale: #d70018;
+        --yellow-btn: #f5c134;
+    }
+
+    body {
+        background-color: var(--darker-bg);
+        color: #fff;
+    }
+
+    /* --- FIX LỖI NHẢY TRANG --- */
+    /* Khi bấm lọc, trang sẽ cuộn xuống div này nhưng chừa ra 140px để ko bị Header che */
+    #list-product {
+        scroll-margin-top: 140px;
+    }
+
+    /* --- 1. PRODUCT CARD PRO MAX (STYLE MỚI) --- */
+    .product-card-luxury {
+        background-color: var(--dark-bg); /* Nền tối sang trọng */
+        border: 1px solid #333;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+        .product-card-luxury:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.15);
+        }
+
+    /* Tem Trả góp (Góc trái) */
+    .installment-tag {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: #333;
+        color: #fff;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 3px 8px;
+        border-bottom-right-radius: 8px;
+        z-index: 5;
+        border: 1px solid #444;
+        border-top: none;
+        border-left: none;
+    }
+
+    /* Tem Giảm giá (Góc phải) */
+    .discount-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: var(--red-sale);
+        color: #fff;
+        font-weight: 800;
+        font-size: 11px;
+        padding: 3px 8px;
+        border-bottom-left-radius: 8px;
+        z-index: 5;
+    }
+
+    /* Ảnh sản phẩm */
+    .product-img-wrap {
+        background-color: #fff;
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 10px;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .product-img-wrap img {
+            max-height: 90%;
+            max-width: 90%;
+            transition: 0.3s;
+        }
+
+    .product-card-luxury:hover .product-img-wrap img {
+        transform: scale(1.05);
+    }
+
+    /* Banner Bảo hành (Vắt ngang ảnh) */
+    .warranty-banner {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(to right, #d0021b, #ff0000);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-align: center;
+        padding: 4px 0;
+        opacity: 0.9;
+    }
+
+    /* Body Card */
+    .card-body-luxury {
+        padding: 0 12px;
+        text-align: left;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-title {
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+        height: 2.6em;
+        overflow: hidden;
+        line-height: 1.3;
+    }
+
+    .product-card-luxury:hover .product-title {
+        color: var(--gold);
+    }
+
+    /* Giá tiền */
+    .price-box {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 5px;
+        flex-wrap: wrap;
+    }
+
+    .product-price-new {
+        color: var(--red-sale);
+        font-size: 1.1rem;
+        font-weight: 900;
+    }
+
+    .product-price-old {
+        color: #666;
+        font-size: 0.8rem;
+        text-decoration: line-through;
+    }
+
+    /* Đánh giá sao */
+    .rating-box {
+        font-size: 10px;
+        color: #555;
+        margin-bottom: 5px;
+    }
+
+        .rating-box i.checked {
+            color: #f5c134;
+        }
+
+    /* Khung Quà tặng (Style tối) */
+    .gift-box {
+        background-color: #252525;
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: 6px;
+        margin-bottom: 12px;
+        font-size: 10px;
+        color: #aaa;
+    }
+
+    .gift-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 2px;
+    }
+
+        .gift-item i {
+            color: #28a745;
+            margin-top: 2px;
+        }
+
+    /* Nút Mua & Xem (Ngang hàng) */
+    .action-box {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .btn-buy-main {
+        background-color: var(--yellow-btn);
+        color: #000;
+        font-weight: 900;
+        font-size: 0.8rem;
+        border-radius: 6px;
+        padding: 8px 0;
+        text-decoration: none;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-transform: uppercase;
+        transition: 0.3s;
+        border: none;
+        height: 36px;
+    }
+
+        .btn-buy-main:hover {
+            background-color: #ffcd40;
+            box-shadow: 0 0 10px rgba(245, 193, 52, 0.4);
+        }
+
+    .btn-view-detail {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background: #2a2a2a;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+        flex-shrink: 0;
+    }
+
+        .btn-view-detail:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+
+    /* --- CSS CŨ CỦA ÔNG (GIỮ NGUYÊN) --- */
+    .main-slider .carousel-item {
+        height: 480px;
+        background-color: #000;
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .main-slider .carousel-item img {
+            object-fit: contain;
+            height: 100%;
+            width: 100%;
+            opacity: 1;
+        }
+
+    .carousel-caption {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        padding: 20px 40px;
+        border-radius: 15px;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        width: auto;
+        min-width: 60%;
+        text-align: center;
+    }
+
+    .carousel-item.active .carousel-caption h5 {
+        animation: fadeInUp 1s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .carousel-item.active .carousel-caption p {
+        animation: fadeInUp 1s ease-out 0.3s forwards;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    @@keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .carousel-caption h5 {
+        color: var(--gold);
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        letter-spacing: 1px;
+    }
+
+    .carousel-caption p {
+        color: #fff;
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .suggestion-box {
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .brand-row {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .brand-item {
+        background-color: #2a2a2a;
+        border: 1px solid #444;
+        border-radius: 8px;
+        width: 120px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+        .brand-item i {
+            font-size: 1.4rem;
+            margin-right: 5px;
+        }
+
+        .brand-item:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transform: translateY(-3px);
+        }
+
+    .feature-list {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .feature-item {
+        text-align: center;
+        cursor: pointer;
+        min-width: 80px;
+        text-decoration: none;
+        color: #ccc;
+    }
+
+    .feature-icon-box {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(145deg, #333, #222);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        transition: 0.3s;
+        border: 1px solid #444;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .feature-icon-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg) translateY(100%);
+            transition: 0.5s;
+        }
+
+    .feature-item:hover .feature-icon-box::after {
+        transform: rotate(45deg) translateY(-100%);
+    }
+
+    .feature-item:hover .feature-icon-box {
+        border-color: var(--gold);
+        background: #111;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .feature-item i {
+        font-size: 1.8rem;
+        color: #888;
+        transition: 0.3s;
+    }
+
+    .feature-item:hover i {
+        color: var(--gold);
+        transform: scale(1.1);
+    }
+
+    .feature-item span {
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .feature-item:hover span {
+        color: var(--gold);
+    }
+
+    .product-card-luxury {
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        position: relative;
+    }
+
+        .product-card-luxury:hover {
+            border-color: var(--gold);
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+    .product-img-wrap {
+        background-color: #fff;
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .product-img-wrap img {
+            max-height: 90%;
+            max-width: 90%;
+            transition: 0.3s;
+        }
+
+    .product-card-luxury:hover .product-img-wrap img {
+        transform: scale(1.1);
+    }
+
+    .card-body-luxury {
+        padding: 5px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .product-title {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        height: 2.8em;
+        overflow: hidden;
+        line-height: 1.4;
+    }
+
+    .product-card-luxury:hover .product-title {
+        color: var(--gold);
+    }
+
+    /* POPUP */
+    .promo-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s;
+    }
+
+    .promo-modal-content {
+        position: relative;
+        background: #000;
+        width: 90%;
+        max-width: 500px;
+        border-radius: 15px;
+        border: 2px solid var(--gold);
+        transform: scale(0.5);
+        transition: 0.5s;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .promo-modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+        .promo-modal-overlay.show .promo-modal-content {
+            transform: scale(1);
+        }
+
+    .btn-close-promo {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .promo-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .promo-body {
+        padding: 20px;
+        color: #fff;
+    }
+
+    .btn-promo-action {
+        background: linear-gradient(45deg, #d70018, #ff4d4d);
+        color: #fff;
+        padding: 10px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+    }
+    /* --- BANNER ĐÔI (MỚI) --- */
+    .double-banner-section {
+        margin-bottom: 30px;
+    }
+
+    .banner-item {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        transition: transform 0.3s;
+        height: 100%; /* Đảm bảo 2 banner cao bằng nhau */
+    }
+
+        .banner-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3); /* Hiệu ứng bóng vàng khi hover */
+        }
+
+    .banner-img {
+        width: 100%;
+        height: auto;
+        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+        display: block;
+        min-height: 200px; /* Chiều cao tối thiểu để nhìn đẹp trên mobile */
+    }
+    /* --- CSS BANNER DỊCH VỤ (STYLE KHUNG THẺ) --- */
+    .service-banner-luxury {
+        background-color: transparent; /* Bỏ màu nền chung */
+        padding: 40px 0;
+        margin-top: 60px;
+        border: none; /* Bỏ viền trên dưới */
+    }
+
+    .service-item {
+        background: linear-gradient(145deg, #1a1a1a, #222); /* Nền gradient nhẹ */
+        border: 1px solid #333;
+        border-radius: 12px; /* Bo góc */
+        padding: 25px 15px;
+        height: 100%; /* Để các khung cao bằng nhau */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Đổ bóng nhẹ */
+    }
+
+        /* Hiệu ứng khi rê chuột vào khung */
+        .service-item:hover {
+            transform: translateY(-5px); /* Nổi lên */
+            border-color: var(--gold); /* Viền chuyển vàng */
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2); /* Bóng vàng */
+        }
+
+        .service-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+            transition: 0.3s;
+        }
+
+        .service-item:hover i {
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        .service-item h5 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .service-item p {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+    /* ------------------------------------------- */
+</style>
+<!-- Khuyến mãi -->
+<div class="promo-modal-overlay" id="promoModal">
+    <div class="promo-modal-content">
+        <button class="btn-close-promo" onclick="closePromo()">X</button>
+        <img src="~/Images/BLACKFRIDAY.jpg" class="promo-img" alt="Black Friday">
+        <div class="promo-body">
+            <h3 style="color: #d70018; font-weight:900">BLACK FRIDAY</h3>
+            <p>Săn ngay điện thoại giá sốc!</p>
+            <p>21/11 - 31/11</p>
+            <a href="#list-product" class="btn-promo-action" onclick="closePromo()">SĂN NGAY</a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+
+    <!-- 1. BANNER -->
+    <div id="homeCarousel" class="carousel slide main-slider shadow-lg mb-5" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="~/Images/banner1.jpg" class="d-block w-100" onerror="this.src='https://images.macrumors.com/t/9r8jDzzes_W98q3jS7K-vZ2nK5M=/1600x/article-new/2023/09/iPhone-15-Pro-Lineup-Feature.jpg'">
+                <div class="carousel-caption">
+                    <h5>iPhone 15 Pro Max - Titan Tự Nhiên</h5>
+                    <p class="d-none d-md-block">Khung viền Titan đẳng cấp, chip A17 Pro mạnh mẽ nhất thế giới.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="~/Images/banner3.jpg" class="d-block w-100" onerror="this.src='https://images.samsung.com/is/image/samsung/assets/vn/2401/p6so/gallery/s24-ultra-group-kv-mo.jpg'">
+                <div class="carousel-caption">
+                    <h5>Samsung Galaxy S24 Ultra - Quyền năng AI</h5>
+                    <p class="d-none d-md-block">Mở ra kỷ nguyên điện thoại mới với Galaxy AI đỉnh cao.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="~/Images/bannermac.jpg" class="d-block w-100" onerror="this.src='https://cdn.tgdd.vn/Files/2023/10/31/1553767/macbook-pro-m3-1_1280x720-800-resize.jpg'">
+                <div class="carousel-caption">
+                    <h5>MacBook Pro M3 - Sức mạnh quái vật</h5>
+                    <p class="d-none d-md-block">Hiệu năng vượt trội, thiết kế sang trọng, thời lượng pin ấn tượng.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+   
+
+    <!-- 2. GỢI Ý (Đã thêm #list-product vào link) -->
+    <div class="suggestion-box mb-5">
+        <div class="text-center mb-4">
+            <h3 class="text-warning fw-bold text-uppercase" style="letter-spacing: 1px;"><i class="fa-solid fa-fire me-2"></i>Gợi ý cho bạn</h3>
+            <div style="width: 60px; height: 3px; background-color: #d4af37; margin: 10px auto;"></div>
+        </div>
+        <div class="brand-row">
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "iPhone" })#list-product" class="brand-item"><i class="fa-brands fa-apple"></i> iPhone</a>
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "Samsung" })#list-product" class="brand-item"><i class="fa-brands fa-android"></i> Samsung</a>
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "Xiaomi" })#list-product" class="brand-item">XIAOMI</a>
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "OPPO" })#list-product" class="brand-item">OPPO</a>
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "MacBook" })#list-product" class="brand-item"><i class="fa-brands fa-apple"></i> MacBook</a>
+
+            <a href="@Url.Action("Index", "Home", new { searchString = "Gaming" })#list-product" class="brand-item">GAMING</a>
+
+        </div>
+        <div class="feature-list">
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-wifi"></i></div>
+
+                <span>Điện thoại 5G</span>
+
+            </a>
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-brain"></i></div>
+
+                <span>AI Phone</span>
+
+            </a>
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-gamepad"></i></div>
+
+                <span>Chiến Game</span>
+
+            </a>
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-camera"></i></div>
+
+                <span>Chụp ảnh đẹp</span>
+
+            </a>
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-battery-full"></i></div>
+
+                <span>Pin trâu</span>
+
+            </a>
+
+            <a href="#" class="feature-item">
+
+                <div class="feature-icon-box"><i class="fa-solid fa-sim-card"></i></div>
+
+                <span>Sim số đẹp</span>
+
+            </a>
+
+        </div>
+    </div>
+
+    <!-- 3. DANH SÁCH SẢN PHẨM -->
+    <!-- ID list-product ĐỂ LÀM MỐC CUỘN -->
+    <div id="list-product" class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-uppercase fw-bold text-white m-0"><i class="fa-solid fa-bolt text-warning me-2"></i>Sản phẩm nổi bật</h3>
+        <a href="/Products" class="text-warning text-decoration-none fw-bold">Xem tất cả <i class="fa-solid fa-arrow-right ms-1"></i></a>
+    </div>
+
+    <div class="row g-4">
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                // Logic giá
+                decimal priceToDisplay = item.Price;
+                decimal? originalPrice = null;
+                int discountPercent = 0;
+                if (item.PromotionPrice != null && item.PromotionPrice > 0 && item.PromotionPrice < item.Price)
+                {
+                    priceToDisplay = item.PromotionPrice.Value;
+                    originalPrice = item.Price;
+                    if (item.Price > 0) { discountPercent = (int)Math.Round((decimal)(item.Price - item.PromotionPrice) / item.Price * 100); }
+                }
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card-luxury">
+
+                        <!-- 1. Tag Trả góp -->
+                        <div class="installment-tag">Trả góp 0%</div>
+
+                        <!-- 2. Tag Giảm giá -->
+                        @if (discountPercent > 0)
+                        {
+                            <div class="discount-badge">-@discountPercent%</div>
+                        }
+
+                        <!-- 3. Ảnh & Banner Bảo hành -->
+                        <div class="product-img-wrap">
+                            <a href="@Url.Action("Details", "Products", new { id = item.Id })">
+                                <img src="~/Images/@item.ImageUrl" alt="@item.Name" onerror="this.src='https://placehold.co/300x300?text=No+Image'">
+                            </a>
+                            <div class="warranty-banner"><i class="fa-solid fa-shield-halved"></i> BẢO HÀNH 1 ĐỔI 1</div>
+                        </div>
+
+                        <!-- 4. Body & Thông tin chi tiết -->
+                        <div class="card-body-luxury">
+                            <a href="@Url.Action("Details", "Products", new { id = item.Id })" class="text-decoration-none">
+                                <h6 class="product-title">@item.Name</h6>
+                            </a>
+
+                            <div class="price-box">
+                                <span class="product-price-new">@string.Format("{0:#,0}", priceToDisplay) ₫</span>
+                                @if (originalPrice != null)
+                                {
+                                    <span class="product-price-old">@string.Format("{0:#,0}", originalPrice) ₫</span>
+                                }
+                            </div>
+
+                            <!-- Đánh giá -->
+                            <div class="rating-box">
+                                <i class="fa-solid fa-star checked"></i><i class="fa-solid fa-star checked"></i><i class="fa-solid fa-star checked"></i><i class="fa-solid fa-star checked"></i><i class="fa-solid fa-star checked"></i>
+                                <span style="color: #777;">(25)</span>
+                            </div>
+
+                            <!-- Quà tặng -->
+                            <div class="gift-box">
+                                <div class="gift-item"><i class="fa-solid fa-gift"></i> Tặng dán màn hình</div>
+                                <div class="gift-item"><i class="fa-solid fa-check"></i> Giảm 50% ốp lưng</div>
+                            </div>
+
+                            <!-- Nút Mua & Xem -->
+                            <div class="action-box">
+                                <a href="@Url.Action("AddToCart", "ShoppingCart", new { id = item.Id })" class="btn-buy-main">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> MUA NGAY
+                                </a>
+                                <a href="@Url.Action("Details", "Products", new { id = item.Id })" class="btn-view-detail" title="Xem chi tiết">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5"><p class="text-muted">Không tìm thấy sản phẩm nào.</p></div>
+        }
+    </div>
+</div>
+
+<!-- 5. BANNER DỊCH VỤ (ĐÃ SỬA GIAO DIỆN ĐÓNG KHUNG) -->
+<div class="service-banner-luxury">
+    <div class="container">
+        <div class="row g-3">
+            <!-- Khoảng cách giữa các cột -->
+            <div class="col-md-3 col-6">
+                <div class="service-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h5>Giao siêu tốc 2H</h5>
+                    <p>Nhận hàng ngay trong ngày</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="service-item">
+                    <i class="fa-solid fa-rotate"></i>
+                    <h5>1 đổi 1 trong 30 ngày</h5>
+                    <p>Lỗi là đổi mới</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="service-item">
+                    <i class="fa-solid fa-shield-alt"></i>
+                    <h5>Bảo hành chính hãng</h5>
+                    <p>Cam kết 100% hàng Real</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="service-item">
+                    <i class="fa-solid fa-headset"></i>
+                    <h5>Hỗ trợ 24/7</h5>
+                    <p>Gọi là nghe, nhắn là trả lời</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT POPUP -->
+<script>
+    window.onload = function () {
+        if (!sessionStorage.getItem('promoShown')) {
+            setTimeout(function () {
+                document.getElementById('promoModal').classList.add('show');
+                sessionStorage.setItem('promoShown', 'true');
+            }, 1000);
+        }
+    };
+    function closePromo() { document.getElementById('promoModal').classList.remove('show'); }
+</script>

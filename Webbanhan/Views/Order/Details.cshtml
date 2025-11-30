@@ -1,0 +1,137 @@
+﻿@model Webbanhan.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.Id;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <!-- Header: Nút quay lại & Nút Hủy đơn -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="@Url.Action("Index", "Order")" class="text-decoration-none text-warning fw-bold">
+            <i class="fa-solid fa-arrow-left me-2"></i> Quay lại danh sách
+        </a>
+
+        @if (Model.Status == "Mới đặt" || Model.Status == "Đang chờ duyệt")
+        {
+            /* THAY ĐỔI Ở ĐÂY:
+               Thay vì href trực tiếp, tao dùng button để kích hoạt Modal #cancelModal
+            */
+            <button type="button" class="btn btn-outline-danger fw-bold" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                <i class="fa-solid fa-xmark me-2"></i> Hủy đơn hàng
+            </button>
+        }
+    </div>
+
+    <!-- Tiêu đề -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2" style="border-bottom: 1px solid #333;">
+        <h2 class="text-uppercase m-0" style="color: #d4af37; font-weight: 800;">
+            Chi tiết đơn hàng #@Model.Id
+        </h2>
+        <span class="text-muted">Ngày đặt: @Model.OrderDate.Value.ToString("dd/MM/yyyy HH:mm")</span>
+    </div>
+
+    <!-- Thông tin trạng thái -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="p-3 rounded-3" style="background-color: #1e1e1e; border: 1px solid #333;">
+                <h5 class="text-light mb-3">Thông tin đơn hàng</h5>
+                <p class="mb-1 text-light">
+                    Trạng thái:
+                    @if (Model.Status == "Mới đặt")
+                    {<span class="badge bg-info text-dark">Mới đặt</span> }
+                    else if (Model.Status == "Đang chờ duyệt")
+                    { <span class="badge bg-primary">Đang chờ duyệt</span> }
+                    else if (Model.Status == "Đã hủy")
+                    { <span class="badge bg-danger">Đã hủy</span> }
+                    else
+                    { <span class="badge bg-secondary">@Model.Status</span>}
+                </p>
+                <p class="mb-1 text-light">Tổng tiền: <strong class="text-warning">@string.Format("{0:#,0}", Model.TotalAmount) ₫</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách sản phẩm -->
+    <div class="card shadow-sm border-0" style="background-color: #1e1e1e; border: 1px solid #333; overflow: hidden; border-radius: 12px;">
+        <div class="card-header bg-black border-bottom border-secondary py-3">
+            <h5 class="m-0 text-light fw-bold"><i class="fa-solid fa-basket-shopping me-2 text-warning"></i> Danh sách sản phẩm</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-dark table-hover mb-0 align-middle" style="background-color: #1e1e1e; border-color: #333;">
+                <thead style="background-color: #000;">
+                    <tr>
+                        <th class="py-3 ps-4 text-warning">Sản phẩm</th>
+                        <th class="py-3 text-center text-warning">Số lượng</th>
+                        <th class="py-3 text-end text-warning">Đơn giá</th>
+                        <th class="py-3 text-end text-warning pe-4">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderDetails)
+                    {
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3" style="width: 50px; height: 50px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                                        @if (!string.IsNullOrEmpty(item.Product.ImageUrl))
+                                        {
+                                            <img src="~/Images/@item.Product.ImageUrl" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.src='https://placehold.co/50x50?text=No+Image';" />
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-mobile-screen text-dark"></i>
+                                        }
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-light">@item.Product.Name</h6>
+                                        <small class="text-muted">Mã SP: @item.ProductId</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center text-light fw-bold">x @item.Quantity</td>
+                            <td class="text-end text-light">@string.Format("{0:#,0}", item.Price) ₫</td>
+                            <td class="text-end pe-4 fw-bold" style="color: #d4af37;">
+                                @string.Format("{0:#,0}", item.Quantity * item.Price) ₫
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot style="background-color: #121212;">
+                    <tr>
+                        <td colspan="3" class="text-end py-3 text-light fw-bold">TỔNG CỘNG:</td>
+                        <td class="text-end py-3 pe-4 fw-bold text-warning" style="font-size: 1.2em;">
+                            @string.Format("{0:#,0}", Model.TotalAmount) ₫
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- === PHẦN MODAL HỦY ĐƠN (STYLE LUXURY) === -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: #1e1e1e; border: 1px solid #d4af37; color: #fff;">
+            <div class="modal-header border-bottom border-secondary">
+                <h5 class="modal-title text-warning fw-bold text-uppercase">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i> Xác nhận hủy đơn
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <i class="fa-regular fa-face-sad-tear fa-3x text-secondary mb-3"></i>
+                <p class="fs-5 mb-1">Bạn có chắc chắn muốn hủy đơn hàng này?</p>
+                <p class="text-muted small">Hành động này không thể hoàn tác được đâu nhé!</p>
+            </div>
+            <div class="modal-footer border-top border-secondary justify-content-center">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Giữ lại</button>
+                <!-- Nút này mới thực sự gọi Action CancelOrder -->
+                <a href="@Url.Action("CancelOrder", "Order", new { id = Model.Id })" class="btn btn-danger px-4 fw-bold">
+                    <i class="fa-solid fa-trash-can me-2"></i> Hủy đơn ngay
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

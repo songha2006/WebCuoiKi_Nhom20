@@ -1,0 +1,227 @@
+﻿@model IEnumerable<Webbanhan.Models.Product>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+        --darker-bg: #121212;
+        --table-hover: #2a2a2a;
+    }
+
+    /* Card bao quanh bảng */
+    .admin-card {
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        overflow: hidden;
+    }
+
+    /* Header của trang quản lý */
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 10px 5px;
+        border-bottom: 2px solid var(--gold);
+    }
+
+    /* Nút thêm mới */
+    .btn-create-new {
+        background: linear-gradient(45deg, var(--gold), #b8860b);
+        color: #000;
+        font-weight: 800;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 30px;
+        transition: 0.3s;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-create-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            color: #000;
+        }
+
+    /* Bảng dữ liệu */
+    .table-admin {
+        width: 100%;
+        color: #ddd;
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table-admin thead th {
+            background-color: #000;
+            color: var(--gold);
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #444;
+            font-weight: 700;
+        }
+
+        .table-admin tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #333;
+            font-size: 0.95rem;
+        }
+
+        .table-admin tbody tr:hover {
+            background-color: var(--table-hover);
+        }
+
+    /* Hình ảnh sản phẩm nhỏ */
+    .product-thumb {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 2px;
+        border: 1px solid #555;
+    }
+
+    /* Giá tiền */
+    .price-tag-new {
+        color: #d70018;
+        font-weight: bold;
+        display: block;
+    }
+
+    .price-tag-old {
+        color: #777;
+        text-decoration: line-through;
+        font-size: 0.85rem;
+    }
+
+    /* Nút thao tác (Action Buttons) */
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        margin: 0 3px;
+        transition: 0.2s;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        background-color: #0d6efd;
+    }
+    /* Xanh dương */
+    .btn-details {
+        background-color: #198754;
+    }
+    /* Xanh lá */
+    .btn-delete {
+        background-color: #dc3545;
+    }
+    /* Đỏ */
+
+    .btn-action:hover {
+        transform: scale(1.1);
+        filter: brightness(1.1);
+        color: #fff;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Header & Nút Thêm -->
+    <div class="admin-header">
+        <h2 class="text-uppercase fw-bold text-white m-0">
+            <i class="fa-solid fa-layer-group text-warning me-2"></i> Quản lý sản phẩm
+        </h2>
+        <a href="@Url.Action("Create")" class="btn-create-new">
+            <i class="fa-solid fa-plus me-2"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <!-- Bảng Danh sách -->
+    <div class="admin-card">
+        <div class="table-responsive">
+            <table class="table table-admin table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Danh mục</th>
+                        <th>Giá bán (VNĐ)</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center text-muted">@item.Id</td>
+                            <td>
+                                <img src="~/Images/@item.ImageUrl" class="product-thumb" alt="@item.Name" onerror="this.src='https://placehold.co/60x60?text=No+Img'" />
+                            </td>
+                            <td style="max-width: 250px;">
+                                <div class="fw-bold text-white">@item.Name</div>
+                                <small class="text-muted">ID: SP-@item.Id</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    @(item.Category != null ? item.Category.Name : "Chưa phân loại")
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.PromotionPrice != null && item.PromotionPrice > 0 && item.PromotionPrice < item.Price)
+                                {
+                                    <span class="price-tag-new">@string.Format("{0:#,0}", item.PromotionPrice) ₫</span>
+                                    <span class="price-tag-old">@string.Format("{0:#,0}", item.Price) ₫</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning fw-bold">@string.Format("{0:#,0}", item.Price) ₫</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a href="@Url.Action("Edit", new { id = item.Id })" class="btn-action btn-edit" title="Sửa">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <a href="@Url.Action("Details", new { id = item.Id })" class="btn-action btn-details" title="Chi tiết">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a href="@Url.Action("Delete", new { id = item.Id })" class="btn-action btn-delete" title="Xóa">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-box-open fa-3x mb-3"></i>
+                                <p>Chưa có sản phẩm nào trong kho.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

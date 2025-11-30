@@ -1,0 +1,303 @@
+﻿@model Webbanhan.Models.User
+@{
+    ViewBag.Title = "Đăng ký thành viên - D2F MOBILE";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- CSS RIÊNG CHO TRANG ĐĂNG KÝ -->
+<style>
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+        --darker-bg: #121212;
+        --input-bg: #2b2b2b;
+    }
+
+    .register-container {
+        display: flex;
+        min-height: 650px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        margin: 50px 0;
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+    }
+
+    /* CỘT TRÁI: BANNER */
+    .register-banner {
+        flex: 1;
+        background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #fff;
+        position: relative;
+        border-right: 2px solid var(--gold);
+    }
+
+        .register-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn.tgdd.vn/2023/10/banner/iphone-15-pro-max-titan-tu-nhien-800-200.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+    .banner-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .banner-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .benefit-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        color: #ddd;
+    }
+
+    .benefit-icon {
+        width: 32px;
+        height: 32px;
+        background: rgba(212, 175, 55, 0.1);
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        color: var(--gold);
+        flex-shrink: 0;
+        font-size: 0.8rem;
+    }
+
+    /* CỘT PHẢI: FORM */
+    .register-form-wrapper {
+        flex: 1.2; /* Rộng hơn banner xíu */
+        padding: 40px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--dark-bg);
+    }
+
+    .register-header h3 {
+        color: #fff;
+        font-weight: 800;
+        margin-bottom: 5px;
+        font-size: 1.8rem;
+    }
+
+    /* Input Style */
+    .form-control-luxury {
+        background-color: var(--input-bg);
+        border: 1px solid #444;
+        color: #fff;
+        padding: 12px 15px 12px 45px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+        .form-control-luxury:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.2);
+            color: #fff;
+            outline: none;
+        }
+
+    .input-group-icon {
+        position: relative;
+        margin-bottom: 15px;
+    }
+
+    .input-icon {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        color: #888;
+        z-index: 2;
+    }
+
+    .form-control-luxury:focus + .input-icon, .form-control-luxury:focus ~ .input-icon {
+        color: var(--gold);
+    }
+
+    .form-label {
+        color: #ccc;
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: block;
+        font-size: 0.9rem;
+    }
+
+    .btn-register-luxury {
+        background: linear-gradient(45deg, #d4af37, #b8860b);
+        color: #000;
+        font-weight: 900;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        width: 100%;
+        font-size: 1rem;
+        text-transform: uppercase;
+        transition: 0.3s;
+        margin-top: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-register-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            color: #000;
+            background: #fff;
+        }
+
+    .login-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+        .login-link a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+
+    @@media (max-width: 768px) {
+        .register-container {
+            flex-direction: column;
+        }
+
+        .register-banner {
+            display: none;
+        }
+
+        .register-form-wrapper {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="register-container">
+        <!-- BANNER QUẢNG CÁO -->
+        <div class="register-banner">
+            <div class="banner-content">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-user-plus fa-3x text-warning mb-3"></i>
+                    <h2 class="banner-title">ĐĂNG KÝ</h2>
+                    <p class="text-muted">Trở thành thành viên D2F ngay hôm nay!</p>
+                </div>
+                <ul class="benefit-list">
+                    <li class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-check"></i></div><span>Mua hàng nhanh chóng, tiện lợi</span></li>
+                    <li class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-check"></i></div><span>Theo dõi đơn hàng dễ dàng</span></li>
+                    <li class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-check"></i></div><span>Nhận thông báo khuyến mãi sớm nhất</span></li>
+                    <li class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-check"></i></div><span>Lịch sử mua hàng chi tiết</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FORM ĐĂNG KÝ -->
+        <div class="register-form-wrapper">
+            <div class="register-header text-center mb-4">
+                <h3>TẠO TÀI KHOẢN MỚI</h3>
+                <p class="text-secondary">Vui lòng điền đầy đủ thông tin bên dưới.</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center mb-3" role="alert" style="background: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #ff6b6b;">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i> @ViewBag.Error
+                </div>
+            }
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Họ và tên</label>
+                    <div class="input-group-icon">
+                        <i class="fa-solid fa-signature input-icon"></i>
+                        <input type="text" name="FullName" class="form-control-luxury" placeholder="Ví dụ: Nguyễn Văn A" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <div class="input-group-icon">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" name="Username" class="form-control-luxury" placeholder="Username..." required />
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <div class="input-group-icon">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="text" name="Phone" class="form-control-luxury" placeholder="09..." />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group-icon">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" name="Email" class="form-control-luxury" placeholder="email@example.com" required />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Mật khẩu</label>
+                    <div class="input-group-icon">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" name="Password" class="form-control-luxury" placeholder="Nhập mật khẩu..." required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register-luxury">
+                    ĐĂNG KÝ NGAY <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+            }
+
+            <div class="login-link">
+                Đã có tài khoản? <a href="@Url.Action("Login", "Account")">Đăng nhập tại đây</a>
+            </div>
+        </div>
+    </div>
+</div>

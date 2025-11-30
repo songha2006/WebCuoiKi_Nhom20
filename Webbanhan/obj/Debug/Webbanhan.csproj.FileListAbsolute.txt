@@ -1,0 +1,166 @@
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Webbanhan.dll.config
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Webbanhan.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Webbanhan.pdb
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csc.exe
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csc.exe.config
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csc.rsp
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csi.exe
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csi.exe.config
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\csi.rsp
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Managed.Core.targets
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.AppContext.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Collections.Immutable.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Console.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Globalization.Calendars.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.IO.Compression.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.IO.FileSystem.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Net.Http.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Net.Sockets.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Reflection.Metadata.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.ValueTuple.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XmlDocument.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XPath.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\vbc.exe
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\vbc.exe.config
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\vbc.rsp
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\VBCSCompiler.exe
+D:\Lập trình web\Webbanhan\Webbanhan\bin\roslyn\VBCSCompiler.exe.config
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Antlr3.Runtime.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\EntityFramework.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\EntityFramework.SqlServer.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Microsoft.Web.Infrastructure.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Newtonsoft.Json.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Helpers.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Mvc.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Optimization.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Razor.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.Deployment.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.Razor.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\WebGrease.dll
+D:\Lập trình web\Webbanhan\Webbanhan\bin\EntityFramework.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\EntityFramework.SqlServer.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Helpers.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Mvc.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Optimization.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.Razor.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.Deployment.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\System.Web.WebPages.Razor.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Newtonsoft.Json.xml
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Antlr3.Runtime.pdb
+D:\Lập trình web\Webbanhan\Webbanhan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Lập trình web\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.AssemblyReference.cache
+D:\Lập trình web\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.CoreCompileInputs.cache
+D:\Lập trình web\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.Up2Date
+D:\Lập trình web\Webbanhan\Webbanhan\obj\Debug\Webbanhan.dll
+D:\Lập trình web\Webbanhan\Webbanhan\obj\Debug\Webbanhan.pdb
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Webbanhan.dll.config
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Webbanhan.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Webbanhan.pdb
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csc.exe
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csc.exe.config
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csc.rsp
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csi.exe
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csi.exe.config
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\csi.rsp
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Managed.Core.targets
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.AppContext.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Collections.Immutable.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Console.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Globalization.Calendars.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.IO.Compression.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.IO.FileSystem.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Net.Http.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Net.Sockets.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Reflection.Metadata.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.ValueTuple.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XmlDocument.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XPath.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\vbc.exe
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\vbc.exe.config
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\vbc.rsp
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\VBCSCompiler.exe
+D:\Webbanhan\Webbanhan\Webbanhan\bin\roslyn\VBCSCompiler.exe.config
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Antlr3.Runtime.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\EntityFramework.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\EntityFramework.SqlServer.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Microsoft.Web.Infrastructure.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Newtonsoft.Json.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Helpers.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Mvc.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Optimization.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Razor.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.Deployment.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.Razor.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\WebGrease.dll
+D:\Webbanhan\Webbanhan\Webbanhan\bin\EntityFramework.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\EntityFramework.SqlServer.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Helpers.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Mvc.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Optimization.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.Razor.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.Deployment.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\System.Web.WebPages.Razor.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Newtonsoft.Json.xml
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Antlr3.Runtime.pdb
+D:\Webbanhan\Webbanhan\Webbanhan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Webbanhan\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.AssemblyReference.cache
+D:\Webbanhan\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.CoreCompileInputs.cache
+D:\Webbanhan\Webbanhan\Webbanhan\obj\Debug\Webbanhan.csproj.Up2Date
+D:\Webbanhan\Webbanhan\Webbanhan\obj\Debug\Webbanhan.dll
+D:\Webbanhan\Webbanhan\Webbanhan\obj\Debug\Webbanhan.pdb

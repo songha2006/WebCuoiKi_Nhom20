@@ -1,0 +1,175 @@
+﻿@model Webbanhan.Models.User
+
+@{
+    ViewBag.Title = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --dark-bg: #1e1e1e;
+    }
+
+    .card-luxury {
+        background-color: var(--dark-bg);
+        border: 1px solid #333;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .avatar-box {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(45deg, #333, #000);
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    /* INPUT STYLE MỚI - SÁNG RÕ HƠN */
+    .form-control-luxury {
+        background-color: #2a2a2a; /* Nền xám nhẹ thay vì đen kịt */
+        border: 1px solid #555;
+        color: #fff !important; /* Chữ trắng tinh khôi */
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .form-control-luxury:focus {
+            background-color: #000;
+            border-color: var(--gold);
+            color: #fff !important;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+        /* Màu chữ placeholder (gợi ý) */
+        .form-control-luxury::placeholder {
+            color: #888;
+        }
+
+    /* LABEL STYLE MỚI - VÀNG GOLD */
+    .form-label {
+        color: #ddd; /* Màu trắng xám sáng */
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+    /* Icon bên cạnh label */
+    .label-icon {
+        color: var(--gold);
+        margin-right: 5px;
+    }
+
+    .btn-save {
+        background-color: var(--gold);
+        color: #000;
+        font-weight: 800;
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        transition: 0.3s;
+        width: 100%;
+        text-transform: uppercase;
+    }
+
+        .btn-save:hover {
+            background-color: #fff;
+            color: var(--gold);
+            box-shadow: 0 0 20px var(--gold);
+        }
+</style>
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="text-uppercase fw-bolder text-warning" style="text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);">
+            <i class="fa-solid fa-id-card me-2"></i> Hồ sơ của tôi
+        </h2>
+        <div style="width: 100px; height: 4px; background-color: #d4af37; margin: 15px auto; border-radius: 2px;"></div>
+    </div>
+
+    @if (TempData["SuccessMsg"] != null)
+    {
+        <div class="alert alert-success text-center fw-bold mb-4 shadow-lg" style="background-color: #198754; color: #fff; border: none;">
+            <i class="fa-solid fa-check-circle me-2"></i> @TempData["SuccessMsg"]
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <!-- CỘT TRÁI -->
+        <div class="col-md-4 mb-4">
+            <div class="card-luxury p-4 text-center h-100">
+                <div class="avatar-box">
+                    <i class="fa-solid fa-user fa-4x text-warning"></i>
+                </div>
+                <h4 class="text-white fw-bold mb-1">@Model.FullName</h4>
+                <p class="text-secondary mb-3">@Model.Email</p>
+
+                <hr class="border-secondary my-4" />
+
+                <div class="d-grid gap-3">
+                    <a href="@Url.Action("Index", "Order")" class="btn btn-outline-light fw-bold py-2">
+                        <i class="fa-solid fa-clock-rotate-left me-2"></i> Lịch sử mua hàng
+                    </a>
+                    <button class="btn btn-outline-danger fw-bold py-2" onclick="location.href='@Url.Action("Logout", "Account")'">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI -->
+        <div class="col-md-8">
+            <div class="card-luxury p-4 p-md-5">
+                <h5 class="text-warning fw-bold mb-4 text-uppercase border-bottom border-secondary pb-3">
+                    <i class="fa-solid fa-pen-to-square me-2"></i> Cập nhật thông tin
+                </h5>
+
+                @using (Html.BeginForm("UpdateProfile", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id)
+                    @Html.HiddenFor(m => m.Password)
+                    @Html.HiddenFor(m => m.Role)
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <label class="form-label"><i class="fa-solid fa-signature label-icon"></i>Họ và tên</label>
+                            @Html.TextBoxFor(m => m.FullName, new { @class = "form-control form-control-luxury", @placeholder = "Nhập họ tên..." })
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label"><i class="fa-solid fa-envelope label-icon"></i>Email (Tên đăng nhập)</label>
+                            <!-- Style riêng cho ô Readonly để nó sáng hơn -->
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control form-control-luxury", @readonly = "readonly", @style = "background-color: #333; color: #bbb !important; cursor: not-allowed;" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label"><i class="fa-solid fa-phone label-icon"></i>Số điện thoại</label>
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control form-control-luxury", @placeholder = "09xxxxxxxx" })
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label"><i class="fa-solid fa-map-location-dot label-icon"></i>Địa chỉ giao hàng</label>
+                            @Html.TextAreaFor(m => m.Address, new { @class = "form-control form-control-luxury", @rows = "3", @placeholder = "Nhập địa chỉ nhận hàng..." })
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button type="submit" class="btn-save shadow-lg">
+                            <i class="fa-solid fa-floppy-disk me-2"></i> LƯU THAY ĐỔI
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Webbanhan.Models.Order>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+}
+
+<div class="container py-5">
+    <h2 class="text-center mb-4" style="color: #d4af37; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+        <i class="fa-solid fa-clock-rotate-left me-2"></i> Lịch sử mua hàng
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center p-5 rounded-3" style="background-color: #1e1e1e; border: 1px solid #333;">
+            <i class="fa-solid fa-box-open fa-4x mb-3 text-secondary"></i>
+            <h4 class="text-light">Bạn chưa có đơn hàng nào!</h4>
+            <p class="text-muted">Hãy dạo một vòng và chọn món đồ yêu thích nhé.</p>
+            <a href="/" class="btn btn-gold mt-3 rounded-pill px-4">Mua sắm ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0" style="background-color: #1e1e1e; border: 1px solid #333; overflow: hidden; border-radius: 12px;">
+            <div class="card-body p-0">
+                <table class="table table-dark table-hover mb-0 align-middle" style="background-color: #1e1e1e; border-color: #333;">
+                    <thead style="background-color: #000;">
+                        <tr>
+                            <th class="py-3 ps-4 text-warning">Mã đơn</th>
+                            <th class="py-3 text-warning">Ngày đặt</th>
+                            <th class="py-3 text-warning">Tổng tiền</th>
+                            <th class="py-3 text-center text-warning">Trạng thái</th>
+                            <th class="py-3 text-center text-warning">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td class="ps-4 fw-bold text-light">#@item.Id</td>
+                                <td class="text-secondary">@item.OrderDate.Value.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="fw-bold" style="color: #d4af37;">@string.Format("{0:#,0}", item.TotalAmount) ₫</td>
+                                <td class="text-center">
+                                    @if (item.Status == "Mới đặt")
+                                    {
+                                        <span class="badge bg-info text-dark">Mới đặt</span>
+                                    }
+                                    else if (item.Status == "Đang giao")
+                                    {
+                                        <span class="badge bg-warning text-dark">Đang giao</span>
+                                    }
+                                    else if (item.Status == "Đã giao")
+                                    {
+                                        <span class="badge bg-success">Hoàn thành</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@item.Status</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a href="#" class="btn btn-outline-light btn-sm rounded-circle" title="Xem chi tiết" style="width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    /* CSS riêng cho trang này nếu cần */
+    .table-hover tbody tr:hover {
+        background-color: #252525;
+    }
+</style>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d7ba677b9cca4e5485e3caa4aa16ccf9" Name="Diagram1">
+        <EntityTypeShape EntityType="ShopBanHangModel.Category" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopBanHangModel.OrderDetail" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopBanHangModel.Order" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopBanHangModel.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopBanHangModel.User" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <AssociationConnector Association="ShopBanHangModel.FK__Products__Catego__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopBanHangModel.FK__OrderDeta__Order__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopBanHangModel.FK__OrderDeta__Produ__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopBanHangModel.FK__Orders__UserId__403A8C7D" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ShopBanHangModel.Brand" Width="1.5" PointX="3" PointY="8.25" />
+        <AssociationConnector Association="ShopBanHangModel.FK__Brands__Category__48CFD27E" />
+        <AssociationConnector Association="ShopBanHangModel.FK__Products__BrandI__49C3F6B7" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
